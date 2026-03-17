@@ -1,0 +1,17 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+commit_msg="$(sed -n '1p' "$1")"
+pattern='^\[(feat|fix): .+ by [A-Za-z][A-Za-z0-9_-]*\]$'
+
+if printf "%s" "$commit_msg" | grep -Eq "$pattern"; then
+  exit 0
+fi
+
+echo "Invalid commit message format."
+echo "Expected: [feat: 描述 by Name] or [fix: 描述 by Name]"
+echo "Examples:"
+echo "  [feat: 调整代码 by whj]"
+echo "  [fix: 修改bug by Mike]"
+echo "  [feat: 联调 by Jhon]"
+exit 1
