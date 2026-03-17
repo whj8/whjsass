@@ -1,0 +1,9 @@
+合并步骤：
+
+1️⃣ 先创建文件列表：
+
+printf "file '%s'\n" *.mp3 > list.txt
+
+2️⃣ 执行合并：
+
+ffmpeg -f concat -safe 0 -i list.txt -c copy output.mp3
